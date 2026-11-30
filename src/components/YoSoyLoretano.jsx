@@ -7,7 +7,7 @@ export function YoSoyLoretano() {
 
   const [publicaciones, setPublicaciones] = useState(() => {
     try {
-      const guardadas = localStorage.getItem('soy_loretano_publicaciones');
+      const guardadas = localStorage.getItem('soy_loretano_publicaciones_v5');
       if (guardadas) return JSON.parse(guardadas);
     } catch (e) {
       console.warn("No se pudo cargar localStorage:", e);
@@ -28,7 +28,7 @@ export function YoSoyLoretano() {
   // Guardar en localStorage cuando haya cambios
   useEffect(() => {
     try {
-      localStorage.setItem('soy_loretano_publicaciones', JSON.stringify(publicaciones));
+      localStorage.setItem('soy_loretano_publicaciones_v5', JSON.stringify(publicaciones));
     } catch (e) {
       console.warn("No se pudo guardar en localStorage:", e);
     }
@@ -279,7 +279,7 @@ export function YoSoyLoretano() {
               <div className="post-header">
                 <div className="post-avatar-wrap">
                   <div className={`post-avatar-icon avatar-bg-${pub.avatarColor || 'verde'}`}>
-                    {pub.categoria.includes('Buri') ? '🏹' : pub.categoria.includes('Shipibo') ? '🪶' : pub.categoria.includes('Sitaracuy') ? '🐜' : '💃'}
+                    {pub.categoria.includes('Buri') ? '🏹' : pub.categoria.includes('Shipibo') ? '🪶' : pub.categoria.includes('Sitaracuy') ? '🐜' : (pub.categoria.includes('Juane') || pub.categoria.includes('Comida')) ? '🍲' : '💃'}
                   </div>
                   <div className="post-autor-info">
                     <h4 className="post-nombre">{pub.autor}</h4>
@@ -297,7 +297,7 @@ export function YoSoyLoretano() {
               ) : (
                 <div className="post-foto-placeholder">
                   <span className="place-icon">
-                    {pub.categoria.includes('Buri') ? '🏹🌴🐗' : pub.categoria.includes('Shipibo') ? '🪶✨🐍' : pub.categoria.includes('Sitaracuy') ? '🐜🔥🤣' : '🌴💃🕺'}
+                    {pub.categoria.includes('Buri') ? '🏹🌴🐗' : pub.categoria.includes('Shipibo') ? '🪶✨🐍' : pub.categoria.includes('Sitaracuy') ? '🐜🔥🤣' : (pub.categoria.includes('Juane') || pub.categoria.includes('Comida')) ? '🍲🍃' : '🌴💃🕺'}
                   </span>
                   <span className="place-lbl">Momento de Danza y Orgullo Loretano</span>
                 </div>
