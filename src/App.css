@@ -3687,7 +3687,7 @@
 /* ================= Footer ================= */
 .footer-loretano {
   background: linear-gradient(180deg, rgba(6, 78, 59, 0.95) 0%, rgba(4, 46, 35, 0.98) 100%),
-              url('/assets/fondo-mariposas-hd.jpg') center bottom / cover no-repeat;
+              url('/assets/fondo-flores-mariposas-hd.jpg') center bottom / cover no-repeat;
   color: var(--blanco);
   position: relative;
   margin-top: 4rem;
