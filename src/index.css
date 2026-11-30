@@ -1,14 +1,39 @@
 :root {
   /* ========================================================
-     PALETA DE COLORES: VERDE SELVA, VERDE AGUA Y VERDE CLARO
-     Inspirada en el río Amazonas, las cochas cristalinas y la selva viva
+     PALETA DE COLORES: VERDE CLARITO, ROSADO Y CELESTE
+     Armonía amazónica vibrante y juvenil
      ======================================================== */
-  /* Verde Principal / Verde Selva */
+  /* Verde Clarito / Menta y Selva Fresca */
+  --verde-clarito: #10B981;
+  --verde-clarito-dark: #059669;
+  --verde-clarito-light: #34D399;
+  --verde-clarito-bg: #ECFDF5;
+  --verde-clarito-borde: #A7F3D0;
   --verde-selva-dark: #064E3B;
   --verde-selva: #059669;
   --verde-esmeralda: #10B981;
+  --verde-hoja: #34D399;
+  --verde-claro: #ECFDF5;
+  --verde-claro-suave: #F0FDF4;
+  --verde-borde: #A7F3D0;
 
-  /* Verde Agua / Aqua Amazónico */
+  /* Rosado / Flores y Bufeo Colorado */
+  --rosado: #EC4899;
+  --rosado-intenso: #DB2777;
+  --rosado-suave: #F472B6;
+  --rosado-claro: #FDF2F8;
+  --rosado-borde: #F472B6;
+  --rosado-delfin: #EC4899;
+
+  /* Celeste / Río y Cielo Amazónico */
+  --celeste: #0EA5E9;
+  --celeste-intenso: #0284C7;
+  --celeste-brillante: #38BDF8;
+  --celeste-claro: #E0F2FE;
+  --celeste-borde: #7DD3FC;
+  --celeste-suave: #F0F9FF;
+
+  /* Verde Agua / Cocha Cristalina */
   --verde-agua-dark: #0F766E;
   --verde-agua: #0D9488;
   --verde-agua-vibrante: #14B8A6;
@@ -17,34 +42,22 @@
   --verde-agua-muy-claro: #F0FDFA;
   --verde-agua-borde: #5EEAD4;
 
-  /* Verde Claro / Menta y Hoja Fresca */
-  --verde-hoja: #34D399;
-  --verde-lima: #84CC16;
-  --verde-claro: #ECFDF5;
-  --verde-claro-suave: #F0FDF4;
-  --verde-borde: #A7F3D0;
+  /* Armonizaciones de soporte */
+  --amarillo-sol: #0EA5E9;
+  --amarillo-dorado: #38BDF8;
+  --amarillo-claro: #E0F2FE;
+  --amarillo-borde: #7DD3FC;
 
-  /* Armonizaciones de soporte en tonos Verde Agua y Verde Claro */
-  --amarillo-sol: #0D9488;
-  --amarillo-dorado: #14B8A6;
-  --amarillo-claro: #F0FDFA;
-  --amarillo-borde: #5EEAD4;
-
-  --marron-tierra: #0F766E;
-  --marron-madera: #0D9488;
-  --marron-claro: #F0FDFA;
-  --marron-borde: #5EEAD4;
-
-  --rosado-delfin: #14B8A6;
-  --rosado-intenso: #0D9488;
-  --rosado-claro: #ECFDF5;
-  --rosado-borde: #A7F3D0;
+  --marron-tierra: #0284C7;
+  --marron-madera: #059669;
+  --marron-claro: #ECFDF5;
+  --marron-borde: #A7F3D0;
 
   --blanco: #FFFFFF;
-  --texto-oscuro: #063124;
-  --texto-medio: #1F4E3E;
-  --texto-claro: #3D7361;
-  --bg-page: #F0FDFA;
+  --texto-oscuro: #064E3B;
+  --texto-medio: #047857;
+  --texto-claro: #0284C7;
+  --bg-page: #F0FDF4;
 
   --shadow-sm: 0 2px 6px rgba(6, 78, 59, 0.08);
   --shadow-md: 0 6px 16px rgba(13, 148, 136, 0.12);
@@ -98,8 +111,26 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--texto-oscuro);
+  font-weight: 700;
+  color: var(--verde-clarito-dark);
+}
+
+h1 {
+  background: linear-gradient(135deg, #059669 0%, #0EA5E9 48%, #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  color: #0284C7;
+}
+
+h3 {
+  color: #DB2777;
+}
+
+h4 {
+  color: #059669;
 }
 
 button {

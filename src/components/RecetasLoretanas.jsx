@@ -153,7 +153,13 @@ export function RecetasLoretanas() {
             <p className="paso-detalle">{pasoActual.detalle}</p>
 
             <div className="paso-tip-box">
-              <span className="tip-icon">👵🏼</span>
+              <div className="tip-abuelita-img-wrap">
+                <img
+                  src="/assets/recetas/abuelita-secreto.jpg"
+                  alt="Abuelita loretana cocinando"
+                  className="tip-abuelita-img"
+                />
+              </div>
               <div>
                 <strong>El Secreto de la Abuelita:</strong>
                 <p>{pasoActual.tip}</p>
