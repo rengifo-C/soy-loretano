@@ -33,11 +33,14 @@ export function RecetasLoretanas() {
   };
 
   return (
-    <section id="recetas" className="section-container">
+    <section id="recetas" className="section-container recetas-section-container">
       <div className="section-header">
-        <span className="badge-tag amarillo">Cocina Tradicional</span>
-        <h2 className="section-title">Recetas Loretanas Paso a Paso</h2>
-        <p className="section-desc">
+        <span className="badge-tag tag-recetas-badge">🍲 Cocina Tradicional Amazónica 🍃</span>
+        <h2 className="section-title recetas-main-title">
+          <span className="receta-title-verde">Recetas Loretanas </span>
+          <span className="receta-title-rosado">Paso a Paso</span>
+        </h2>
+        <p className="section-desc recetas-desc">
           Aprende a preparar los tres manjares sagrados de nuestra tierra. ¡Cocinar en familia es el mejor acto de amor hacia nuestra cultura!
         </p>
       </div>
