@@ -18,11 +18,11 @@
   max-width: 1220px;
   margin: 2.75rem auto;
   padding: 3rem 1.75rem;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
   border-radius: var(--radius-lg);
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 16px 40px rgba(6, 78, 59, 0.09), 0 4px 16px rgba(244, 114, 182, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   position: relative;
 }
 
@@ -199,11 +199,11 @@
   max-width: 1220px;
   margin: 1.5rem auto 2.5rem;
   padding: 3rem 1.75rem 3.5rem;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
   border-radius: var(--radius-lg);
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 16px 40px rgba(6, 78, 59, 0.09), 0 4px 16px rgba(244, 114, 182, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
 }
 
 @media (max-width: 768px) {
@@ -3687,7 +3687,7 @@
 /* ================= Footer ================= */
 .footer-loretano {
   background: linear-gradient(180deg, rgba(6, 78, 59, 0.95) 0%, rgba(4, 46, 35, 0.98) 100%),
-              url('/assets/fondo-selva-amazonia.jpg') center bottom / cover no-repeat;
+              url('/assets/fondo-mariposas-hd.jpg') center bottom / cover no-repeat;
   color: var(--blanco);
   position: relative;
   margin-top: 4rem;
