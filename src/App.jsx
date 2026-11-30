@@ -147,9 +147,9 @@ export function App() {
             <h4>Colores de Nuestra Selva</h4>
             <div className="palette-pills">
               <span className="pill-color color-verde">Verde Selva</span>
-              <span className="pill-color color-amarillo">Amarillo Aguaje</span>
-              <span className="pill-color color-marron">Marrón Tierra</span>
-              <span className="pill-color color-rosado">Rosado Bufeo</span>
+              <span className="pill-color color-verde-agua">Verde Agua</span>
+              <span className="pill-color color-verde-claro">Verde Claro</span>
+              <span className="pill-color color-esmeralda">Verde Esmeralda</span>
             </div>
             <div className="footer-quote">
               “Nuestra cultura no da vergüenza, ¡nuestra cultura es pura grandeza!” 🌿💖

@@ -1,36 +1,55 @@
 :root {
-  /* Paleta Amazónica: Verde, Amarillo, Marrón y Rosado */
+  /* ========================================================
+     PALETA DE COLORES: VERDE SELVA, VERDE AGUA Y VERDE CLARO
+     Inspirada en el río Amazonas, las cochas cristalinas y la selva viva
+     ======================================================== */
+  /* Verde Principal / Verde Selva */
   --verde-selva-dark: #064E3B;
   --verde-selva: #059669;
-  --verde-hoja: #10B981;
+  --verde-esmeralda: #10B981;
+
+  /* Verde Agua / Aqua Amazónico */
+  --verde-agua-dark: #0F766E;
+  --verde-agua: #0D9488;
+  --verde-agua-vibrante: #14B8A6;
+  --verde-agua-medio: #2DD4BF;
+  --verde-agua-claro: #CCFBF1;
+  --verde-agua-muy-claro: #F0FDFA;
+  --verde-agua-borde: #5EEAD4;
+
+  /* Verde Claro / Menta y Hoja Fresca */
+  --verde-hoja: #34D399;
+  --verde-lima: #84CC16;
   --verde-claro: #ECFDF5;
+  --verde-claro-suave: #F0FDF4;
   --verde-borde: #A7F3D0;
 
-  --amarillo-sol: #F59E0B;
-  --amarillo-dorado: #FBBF24;
-  --amarillo-claro: #FFFBEB;
-  --amarillo-borde: #FDE68A;
+  /* Armonizaciones de soporte en tonos Verde Agua y Verde Claro */
+  --amarillo-sol: #0D9488;
+  --amarillo-dorado: #14B8A6;
+  --amarillo-claro: #F0FDFA;
+  --amarillo-borde: #5EEAD4;
 
-  --marron-tierra: #78350F;
-  --marron-madera: #92400E;
-  --marron-claro: #FDF6EC;
-  --marron-borde: #FCD34D;
+  --marron-tierra: #0F766E;
+  --marron-madera: #0D9488;
+  --marron-claro: #F0FDFA;
+  --marron-borde: #5EEAD4;
 
-  --rosado-delfin: #EC4899;
-  --rosado-intenso: #DB2777;
-  --rosado-claro: #FDF2F8;
-  --rosado-borde: #FBCFE8;
+  --rosado-delfin: #14B8A6;
+  --rosado-intenso: #0D9488;
+  --rosado-claro: #ECFDF5;
+  --rosado-borde: #A7F3D0;
 
   --blanco: #FFFFFF;
-  --texto-oscuro: #1E293B;
-  --texto-medio: #475569;
-  --texto-claro: #64748B;
-  --bg-page: #FAFDF9;
+  --texto-oscuro: #063124;
+  --texto-medio: #1F4E3E;
+  --texto-claro: #3D7361;
+  --bg-page: #F0FDFA;
 
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px rgba(6, 78, 59, 0.08);
-  --shadow-lg: 0 10px 25px rgba(6, 78, 59, 0.12);
-  --shadow-hover: 0 14px 30px rgba(6, 78, 59, 0.16);
+  --shadow-sm: 0 2px 6px rgba(6, 78, 59, 0.08);
+  --shadow-md: 0 6px 16px rgba(13, 148, 136, 0.12);
+  --shadow-lg: 0 14px 32px rgba(6, 78, 59, 0.16);
+  --shadow-hover: 0 16px 36px rgba(13, 148, 136, 0.25);
 
   --radius-sm: 8px;
   --radius-md: 14px;

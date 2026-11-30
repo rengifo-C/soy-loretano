@@ -3226,55 +3226,123 @@
   border-radius: var(--radius-full);
 }
 
-/* ================= INICIATIVAS: FERIA Y DOMINGO SIN CELULAR ================= */
+/* ================= INICIATIVAS: FERIA, DOMINGO SIN CELULAR Y LIBRITOS DE PAPEL ================= */
 .iniciativas-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2rem;
+  margin-top: 1.5rem;
 }
 
 .iniciativa-card {
   background: var(--blanco);
   border-radius: var(--radius-lg);
-  padding: 2.25rem;
-  box-shadow: var(--shadow-md);
-  border: 2.5px solid transparent;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 12px 32px rgba(6, 78, 59, 0.10);
+  border: 3px solid transparent;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.35rem;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
 }
 
+.iniciativa-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(13, 148, 136, 0.20);
+}
+
+/* Contextura 1: Colegio (Verde Selva & Esmeralda) */
 .card-colegio {
-  border-color: var(--amarillo-borde);
+  border-color: var(--verde-borde);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+  box-shadow: 0 12px 32px rgba(6, 78, 59, 0.08);
 }
 
+.card-colegio:hover {
+  border-color: var(--verde-selva);
+}
+
+.badge-colegio {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1.5px solid #A7F3D0;
+  font-family: var(--font-story-title);
+  letter-spacing: 0.5px;
+}
+
+/* Contextura 2: Familia (Verde Agua & Menta) */
 .card-familia {
-  border-color: var(--rosado-borde);
+  border-color: var(--verde-agua-borde);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+  box-shadow: 0 12px 32px rgba(13, 148, 136, 0.08);
+}
+
+.card-familia:hover {
+  border-color: var(--verde-agua);
+}
+
+.badge-familia {
+  background: #F0FDFA;
+  color: #0F766E;
+  border: 1.5px solid #5EEAD4;
+  font-family: var(--font-story-title);
+  letter-spacing: 0.5px;
+}
+
+/* Contextura 3: Libritos de Papel (Pergamino artesanal y papel vegetal amazónico) */
+.card-libritos {
+  border: 3px dashed var(--verde-agua);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 60%, #E6FFFA 100%);
+  box-shadow: 0 14px 36px rgba(13, 148, 136, 0.16);
+  position: relative;
+}
+
+.card-libritos:hover {
+  border-color: var(--verde-selva);
+  border-style: solid;
+}
+
+.badge-libritos {
+  background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #5EEAD4;
+  font-family: var(--font-story-title);
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
 }
 
 .iniciativa-badge {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  padding: 0.35rem 0.85rem;
+  padding: 0.4rem 1rem;
   border-radius: var(--radius-full);
   display: inline-block;
 }
 
 .iniciativa-title {
-  font-size: 1.75rem;
+  font-family: var(--font-story-title);
+  font-size: 1.85rem;
   color: var(--verde-selva-dark);
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
+  line-height: 1.22;
+  letter-spacing: 0.3px;
 }
 
 .iniciativa-lema {
+  font-family: var(--font-heading);
   font-size: 1.05rem;
-  color: var(--marron-tierra);
+  color: var(--verde-agua-dark);
   font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .iniciativa-obj {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--texto-medio);
+  line-height: 1.6;
 }
 
 .actividades-list {
@@ -3284,56 +3352,82 @@
 }
 
 .actividad-item {
-  background: #F8FAFC;
+  background: rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-md);
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1.1rem;
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
+  border: 1px solid #E2E8F0;
+  transition: all 0.2s ease;
+}
+
+.actividad-item:hover {
+  background: #FFFFFF;
+  border-color: var(--verde-agua-borde);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.06);
+}
+
+.item-librito {
+  border-left: 4px solid var(--verde-agua);
+  background: #FFFFFF;
 }
 
 .act-icono {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
 .act-info strong {
-  font-size: 0.98rem;
+  font-family: var(--font-story-title);
+  font-size: 1.05rem;
   color: var(--verde-selva-dark);
+  display: block;
 }
 
 .act-info p {
   font-size: 0.88rem;
   color: var(--texto-medio);
   margin-top: 0.15rem;
+  line-height: 1.45;
 }
 
 .btn-proponer-colegio {
   width: 100%;
-  padding: 0.85rem 1.25rem;
-  background: var(--amarillo-sol);
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
   color: var(--blanco);
-  font-size: 1rem;
-  font-weight: 700;
+  font-family: var(--font-story-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
   border-radius: var(--radius-full);
   margin-top: auto;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3);
+  transition: all 0.25s ease;
+  cursor: pointer;
 }
 
 .btn-proponer-colegio:hover {
-  background: #D97706;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.45);
 }
 
 /* Domingo sin celular */
 .pasos-reto-box {
-  background: #FDF2F8;
+  background: #F0FDFA;
+  border: 1.5px solid #CCFBF1;
   border-radius: var(--radius-md);
   padding: 1.25rem;
 }
 
 .pasos-reto-box h4 {
-  font-size: 1rem;
-  color: var(--rosado-intenso);
+  font-family: var(--font-story-title);
+  font-size: 1.05rem;
+  color: var(--verde-agua-dark);
   margin-bottom: 0.75rem;
+  letter-spacing: 0.3px;
 }
 
 .pasos-reto-list {
@@ -3349,70 +3443,185 @@
 }
 
 .num-circulo-reto {
-  width: 24px;
-  height: 24px;
-  background: var(--rosado-delfin);
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
   color: #FFF;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3);
 }
 
 .paso-reto-row p {
   font-size: 0.92rem;
   color: var(--texto-oscuro);
+  line-height: 1.4;
 }
 
 .reto-compromiso-card {
-  background: var(--blanco);
-  border: 1.5px solid var(--rosado-borde);
+  background: #FFFFFF;
+  border: 1.5px solid var(--verde-agua-borde);
   border-radius: var(--radius-md);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.95rem;
   margin-top: auto;
+  box-shadow: 0 4px 14px rgba(6, 78, 59, 0.05);
+}
+
+.compromiso-librito {
+  border-color: #5EEAD4;
+  background: #FFFFFF;
 }
 
 .compromiso-text {
   font-size: 0.95rem;
   font-style: italic;
-  color: var(--marron-tierra);
+  color: var(--verde-agua-dark);
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .reto-contador-box {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  gap: 0.6rem;
+  font-size: 0.88rem;
   color: var(--texto-medio);
+  background: #F0FDF4;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #DCFCE7;
 }
 
 .num-familias {
-  font-weight: 700;
-  color: var(--rosado-intenso);
+  font-family: var(--font-story-title);
+  font-size: 1.1rem;
+  color: var(--verde-selva);
+}
+
+.num-libritos {
+  font-family: var(--font-story-title);
+  font-size: 1.15rem;
+  color: var(--verde-agua);
 }
 
 .btn-aceptar-reto {
-  padding: 0.85rem 1.25rem;
-  background: var(--rosado-delfin);
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
   color: var(--blanco);
-  font-size: 1rem;
-  font-weight: 700;
+  font-family: var(--font-story-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
   border-radius: var(--radius-full);
   transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.3);
+  cursor: pointer;
 }
 
 .btn-aceptar-reto:hover {
-  background: var(--rosado-intenso);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.45);
 }
 
 .btn-aceptar-reto.aceptado {
-  background: var(--verde-selva);
+  background: linear-gradient(135deg, #059669 0%, #064E3B 100%);
+}
+
+/* Acciones de la propuesta de Libritos de Papel */
+.librito-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.btn-apoyar-librito {
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+  color: var(--blanco);
+  font-family: var(--font-story-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-full);
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+  cursor: pointer;
+}
+
+.btn-apoyar-librito:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.5);
+}
+
+.btn-apoyar-librito.apoyado {
+  background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+}
+
+.btn-ver-indice-librito {
+  padding: 0.65rem 1rem;
+  background: #F0FDFA;
+  border: 1.5px solid var(--verde-agua-borde);
+  color: var(--verde-agua-dark);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-ver-indice-librito:hover {
+  background: #CCFBF1;
+  color: var(--verde-selva-dark);
+}
+
+.librito-preview-popover {
+  background: #FFF;
+  border: 2px dashed #0D9488;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.12);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.librito-preview-popover h5 {
+  font-family: var(--font-story-title);
+  font-size: 1.05rem;
+  color: var(--verde-selva-dark);
+  margin-bottom: 0.65rem;
+}
+
+.librito-preview-popover ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.librito-preview-popover li {
+  font-size: 0.88rem;
+  color: var(--texto-oscuro);
+  line-height: 1.45;
+}
+
+.librito-nota-pie {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--verde-agua-dark);
+  font-style: italic;
+  font-weight: 600;
+  margin-top: 0.65rem;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 0.45rem;
 }
 
 /* ================= Footer ================= */
@@ -3523,10 +3732,10 @@
   text-align: center;
 }
 
-.color-verde { background: #10B981; color: #FFFFFF; }
-.color-amarillo { background: #F59E0B; color: #FFFFFF; }
-.color-marron { background: #78350F; color: #FFFFFF; }
-.color-rosado { background: #EC4899; color: #FFFFFF; }
+.color-verde { background: #059669; color: #FFFFFF; }
+.color-verde-agua { background: #0D9488; color: #FFFFFF; }
+.color-verde-claro { background: #34D399; color: #064E3B; }
+.color-esmeralda { background: #10B981; color: #FFFFFF; }
 
 .footer-quote {
   margin-top: 1rem;

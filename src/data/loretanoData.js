@@ -577,6 +577,35 @@ export const INICIATIVAS_CULTURALES = {
       { paso: "4", texto: "Escuchamos historias sobre cómo era el río, los espíritus del monte y los bailes de antes." }
     ],
     compromiso: "“En mi casa la voz de mis abuelos vale más que mil videos de internet. ¡Este domingo apagamos el celular y encendemos el corazón!”"
+  },
+  libritosPapel: {
+    titulo: "Libritos de Papel Loretano: ¡Para los que no tienen celular!",
+    lema: "¡Que nadie se quede sin recibir la información de nuestra tierra por no tener celular!",
+    objetivo: "Garantizar que los niños, abuelitos y familias de caseríos ribereños y barrios populares que no cuentan con teléfono ni internet reciban toda la información de Iquitos en libritos impresos de papel.",
+    puntosClave: [
+      {
+        nombre: "Libritos y Folletos de Papel Físico",
+        descripcion: "Elaboramos libritos impresos y encuadernados con papel bond y cartulina que contienen los cuentos de la selva, recetas de juanes y tacachos, danzas y centros turísticos.",
+        icono: "📖"
+      },
+      {
+        nombre: "Brigadas de Entrega en Canoas y Peque-Peques",
+        descripcion: "Voluntarios jóvenes navegan por los ríos Itaya, Nanay y Amazonas para entregar los libritos directamente en las manos de familias ribereñas.",
+        icono: "🛶"
+      },
+      {
+        nombre: "Talleres Escolares de Encuadernación",
+        descripcion: "En los colegios de Iquitos, los alumnos arman, colorean y cosen libritos artesanales con materiales reciclados para donarlos con orgullo a otros niños.",
+        icono: "✂️"
+      },
+      {
+        nombre: "Lectura Comunitaria en Veredas y Tambos",
+        descripcion: "Fomentamos círculos donde los abuelitos leen en voz alta los libritos a los más pequeños en las tardes sin necesidad de pantallas ni conexión.",
+        icono: "🌳"
+      }
+    ],
+    compromiso: "“¡El orgullo de Iquitos no se mide por tener o no un celular! Con papel, tinta y corazón, llevamos nuestra cultura viva a cada rincón de Loreto.”",
+    metaLibritos: 350
   }
 };
 
