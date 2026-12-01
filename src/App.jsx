@@ -41,7 +41,7 @@ export function App() {
               🏠 Inicio
             </button>
             <button onClick={() => scrollTo('cuentos')} className="nav-item">
-              👵🏼 Cuentos de la Selva
+              <img src="/assets/cuentos/abuelita-narradora.jpg" alt="" className="nav-abuelita-icon" /> Cuentos de la Selva
             </button>
             <button onClick={() => scrollTo('recetas')} className="nav-item">
               🍲 Recetas Paso a Paso
@@ -82,14 +82,8 @@ export function App() {
       {/* 2. SECCIÓN CUENTOS DE LA SELVA: Contados por abuelitos (El Chullachaqui y El Yacuruna) */}
       <CuentosSelva />
 
-      {/* Separador Floral Amazónico debajo de Cuentos Mágicos */}
-      <div className="floral-divider-wrapper" role="presentation">
-        <img
-          src="/assets/cuentos/separador-flores.png"
-          alt="Separador de flores rosadas amazónicas"
-          className="floral-divider-img"
-        />
-      </div>
+      {/* Separador Floral Amazónico */}
+      <KeneDivider />
 
       {/* 3. SECCIÓN RECETAS LORETANAS: Paso a paso de Juane, Tacacho y Patarashca */}
       <RecetasLoretanas />

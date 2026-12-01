@@ -144,7 +144,11 @@ export function CuentosSelva() {
             {/* Animación del abuelito en la choza amazónica */}
             <div className={`abuelito-avatar ${reproduciendo ? 'hablando' : ''}`}>
               <div className="avatar-face-glow">
-                <span className="avatar-face">{esAbuelita ? '👵🏼' : '👴🏼'}</span>
+                <img
+                  src={esAbuelita ? '/assets/cuentos/abuelita-narradora.jpg' : '/assets/cuentos/abuelito-narrador.png'}
+                  alt={esAbuelita ? 'Abuelita narradora loretana' : 'Abuelito narrador loretano'}
+                  className="avatar-face-img"
+                />
               </div>
               <div className="avatar-fogon">🔥🪵</div>
               <span className="avatar-nombre-badge">{cuento.narrador.split('(')[0]}</span>
@@ -258,7 +262,11 @@ export function CuentosSelva() {
           <h3 className="cuento-titulo-main">{cuento.titulo}</h3>
           
           <div className="cuento-narrador-row">
-            <span className="narrador-avatar-mini">{esAbuelita ? '👵🏼' : '👴🏼'}</span>
+            <img
+              src={esAbuelita ? '/assets/cuentos/abuelita-narradora.jpg' : '/assets/cuentos/abuelito-narrador.png'}
+              alt={esAbuelita ? 'Abuelita narradora' : 'Abuelito narrador'}
+              className="narrador-avatar-mini-img"
+            />
             <div>
               <p className="cuento-narrador-tag">
                 Narrado con cariño por: <strong>{cuento.narrador}</strong>

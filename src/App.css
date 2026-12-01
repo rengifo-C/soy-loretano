@@ -40,7 +40,7 @@
 
 .floral-divider-img {
   width: 100%;
-  max-width: 890px;
+  max-width: 1050px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(236, 72, 153, 0.22));
@@ -1490,6 +1490,47 @@
   font-size: 6.5rem;
   position: relative;
   filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
+}
+
+.avatar-face-img {
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  border: 4px solid #F9A8D4;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(56, 189, 248, 0.45);
+  background: #FFFFFF;
+}
+
+.narrador-avatar-mini-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2.5px solid #F472B6;
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.25);
+  background: #FFFFFF;
+}
+
+.nav-abuelita-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #F472B6;
+  flex-shrink: 0;
+}
+
+.act-abuelita-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #F472B6;
+  box-shadow: 0 2px 6px rgba(236, 72, 153, 0.25);
 }
 
 .avatar-fogon {

@@ -51,7 +51,15 @@ export function FeriaYReto() {
           <div className="actividades-list">
             {diaLoretano.actividades.map((act, idx) => (
               <div key={idx} className="actividad-item">
-                <span className="act-icono">{act.icono}</span>
+                {act.icono === '👵' ? (
+                  <img
+                    src="/assets/cuentos/abuelita-narradora.jpg"
+                    alt="Abuelita cuentacuentos"
+                    className="act-abuelita-img"
+                  />
+                ) : (
+                  <span className="act-icono">{act.icono}</span>
+                )}
                 <div className="act-info">
                   <strong>{act.nombre}</strong>
                   <p>{act.descripcion}</p>

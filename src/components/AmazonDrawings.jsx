@@ -371,20 +371,12 @@ export function FrutaAguaje({ className = "w-16 h-16" }) {
 // 8. Patrón Kené / Amazónico decorativo (Separador de secciones)
 export function KeneDivider() {
   return (
-    <div className="kene-divider-wrapper" role="presentation">
-      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="kene-divider-svg">
-        <defs>
-          <pattern id="kenePattern" width="60" height="40" patternUnits="userSpaceOnUse">
-            {/* Patrón geométrico estilo arte Kené con Verde, Amarillo, Marrón y Rosado */}
-            <path d="M0 20 L15 5 L30 20 L45 35 L60 20" stroke="#10B981" strokeWidth="2.5" fill="none" />
-            <path d="M15 5 L30 5 L45 20 L30 35 L15 35" stroke="#F59E0B" strokeWidth="2" fill="none" />
-            <path d="M30 12 L38 20 L30 28 L22 20 Z" fill="#EC4899" />
-            <circle cx="7.5" cy="20" r="2" fill="#78350F" />
-            <circle cx="52.5" cy="20" r="2" fill="#78350F" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="40" fill="url(#kenePattern)" />
-      </svg>
+    <div className="floral-divider-wrapper" role="presentation">
+      <img
+        src="/assets/separador-rosas.png"
+        alt="Separador de rosas rosadas amazónicas"
+        className="floral-divider-img"
+      />
     </div>
   );
 }
