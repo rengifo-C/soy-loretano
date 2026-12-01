@@ -82,8 +82,14 @@ export function App() {
       {/* 2. SECCIÓN CUENTOS DE LA SELVA: Contados por abuelitos (El Chullachaqui y El Yacuruna) */}
       <CuentosSelva />
 
-      {/* Cenefa Kené Amazónica */}
-      <KeneDivider />
+      {/* Separador Floral Amazónico debajo de Cuentos Mágicos */}
+      <div className="floral-divider-wrapper" role="presentation">
+        <img
+          src="/assets/cuentos/separador-flores.png"
+          alt="Separador de flores rosadas amazónicas"
+          className="floral-divider-img"
+        />
+      </div>
 
       {/* 3. SECCIÓN RECETAS LORETANAS: Paso a paso de Juane, Tacacho y Patarashca */}
       <RecetasLoretanas />

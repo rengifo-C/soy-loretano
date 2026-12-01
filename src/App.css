@@ -26,6 +26,31 @@
   position: relative;
 }
 
+.floral-divider-wrapper {
+  width: 100%;
+  max-width: 1080px;
+  margin: -0.75rem auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.floral-divider-img {
+  width: 100%;
+  max-width: 890px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(236, 72, 153, 0.22));
+  transition: transform 0.3s ease;
+}
+
+.floral-divider-img:hover {
+  transform: scale(1.015);
+}
+
 @media (max-width: 768px) {
   .section-container {
     margin: 1.5rem auto;
