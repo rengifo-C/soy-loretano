@@ -120,7 +120,11 @@ export function App() {
         <div className="footer-content">
           <div className="footer-brand">
             <div className="footer-logo-row">
-              <DelfinRosado className="w-14 h-12" animated={false} />
+              <img
+                src="/assets/delfin-rosado-footer.png"
+                alt="Delfín Rosado Amazónico"
+                className="footer-delfin-img"
+              />
               <h3>SOY LORETANO</h3>
             </div>
             <p className="footer-motto">“Si eres de Iquitos tienes que saber esto”</p>
