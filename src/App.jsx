@@ -35,8 +35,12 @@ export function App() {
             </div>
           </div>
 
-          {/* Menú con las 5 Secciones Principales */}
-          <nav className={`nav-links ${menuAbierto ? 'open' : ''}`}>
+          {/* Menú con las Secciones Principales */}
+          <nav className={`nav-links ${menuAbierto ? 'open' : ''}`} aria-label="Menú principal">
+            <div className="mobile-menu-header">
+              <span>🌿 Menú Principal</span>
+              <small>¡Explora Iquitos y Loreto!</small>
+            </div>
             <button onClick={() => scrollTo('inicio')} className="nav-item">
               🏠 Inicio
             </button>
@@ -60,15 +64,25 @@ export function App() {
           <div className="navbar-actions">
             <SoundAmbiance />
             <button
-              className="mobile-toggle"
+              className={`mobile-toggle ${menuAbierto ? 'is-open' : ''}`}
               onClick={() => setMenuAbierto(!menuAbierto)}
               aria-label="Alternar menú"
+              aria-expanded={menuAbierto}
             >
-              {menuAbierto ? '✕' : '☰'}
+              <span className="toggle-icon">{menuAbierto ? '✕' : '☰'}</span>
+              <span className="toggle-label">{menuAbierto ? 'Cerrar' : 'Menú'}</span>
             </button>
           </div>
         </div>
       </header>
+
+      {menuAbierto && (
+        <div
+          className="mobile-menu-backdrop"
+          onClick={() => setMenuAbierto(false)}
+          aria-hidden="true"
+        />
+      )}
 
       {/* 1. SECCIÓN INICIO: Bienvenida grande con foto y lema */}
       <Inicio
