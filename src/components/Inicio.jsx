@@ -105,7 +105,6 @@ export function Inicio({ onExplorar, onJugar }) {
 
                 <div className="plato-hero-content">
                   <div className="plato-title-row">
-                    <span className="plato-icon-badge">{plato.icono}</span>
                     <div>
                       <h3 className="plato-hero-nombre">{plato.nombre}</h3>
                       <span className="plato-hero-lema">{plato.lema}</span>
