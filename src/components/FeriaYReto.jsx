@@ -37,6 +37,8 @@ export function FeriaYReto() {
         </p>
       </div>
 
+      <p className="mobile-carousel-hint">👈 Desliza para ver nuestras 3 propuestas 👉</p>
+
       <div className="iniciativas-grid">
         {/* Tarjeta 1: Feria "Día Loretano" en el Colegio */}
         <article className="iniciativa-card card-colegio">

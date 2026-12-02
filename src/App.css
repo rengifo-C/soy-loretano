@@ -277,6 +277,68 @@
   100% { transform: scale(0.9); opacity: 0.9; }
 }
 
+.mobile-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #064E3B;
+  background: linear-gradient(135deg, #ECFDF5 0%, #E0F2FE 100%);
+  border: 2px solid #34D399;
+  border-radius: var(--radius-full);
+  padding: 0.45rem 0.95rem;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.2);
+  transition: all 0.25s ease;
+}
+
+.mobile-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(14, 165, 233, 0.28);
+}
+
+.mobile-toggle.is-open {
+  background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+  color: #FFFFFF;
+  border-color: #EC4899;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+}
+
+.toggle-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.mobile-menu-header {
+  display: none;
+}
+
+.mobile-menu-backdrop {
+  display: none;
+}
+
+.mobile-carousel-hint {
+  display: none;
+}
+
+.danzas-subir-directo-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+@keyframes slideDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ================= 1. SECCIÓN INICIO ================= */
 .inicio-section {
   width: 100%;
@@ -1146,6 +1208,138 @@
   display: flex;
   gap: 0.75rem;
   padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* ================= Modales Flotantes Globales ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 38, 21, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--blanco);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border: 2.5px solid #A7F3D0;
+  padding: 1.5rem;
+  animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-cuento-flotante,
+.modal-danza-flotante,
+.modal-centro-detalle {
+  max-width: 1060px;
+  padding: 0;
+}
+
+.modal-centro-detalle {
+  max-width: 680px;
+}
+
+.modal-floating-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid #A7F3D0;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-topbar-title {
+  font-family: var(--font-story-title);
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, #059669 0%, #0EA5E9 50%, #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-close-pill {
+  flex-shrink: 0;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-close-pill:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(236, 72, 153, 0.5);
+}
+
+.modal-cuento-flotante .video-cuento-container,
+.modal-danza-flotante .danza-showcase-card {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.modal-close {
+  position: sticky;
+  top: 0.5rem;
+  float: right;
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.55);
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Contadores de Identidad */
@@ -4000,64 +4194,94 @@
 /* ================= Media Queries ================= */
 @media (max-width: 1024px) {
   .navbar-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 1rem;
-    gap: 0.55rem;
-  }
-
-  .brand-logo {
-    order: 1;
-  }
-
-  .navbar-actions {
-    order: 2;
+    padding: 0.65rem 1.1rem;
+    gap: 0.75rem;
   }
 
   .nav-links {
-    order: 3;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     width: 100%;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: safe center;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.15rem 0.1rem;
-    border-top: 1.5px dashed var(--verde-borde);
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(18px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 1rem 1.15rem 1.25rem;
+    box-shadow: 0 20px 45px rgba(6, 78, 59, 0.22);
+    border-bottom: 3px solid #A7F3D0;
+    z-index: 105;
   }
 
-  .nav-links::-webkit-scrollbar {
-    display: none;
+  .nav-links.open {
+    display: flex;
+    animation: slideDownMenu 0.22s ease;
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0.35rem 0.6rem;
+    border-bottom: 1.5px dashed #7DD3FC;
+    margin-bottom: 0.2rem;
+  }
+
+  .mobile-menu-header span {
+    font-family: var(--font-story-title);
+    font-size: 1.05rem;
+    background: linear-gradient(135deg, #059669 0%, #0EA5E9 50%, #EC4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .mobile-menu-header small {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #0284C7;
   }
 
   .nav-links .nav-item {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 0.38rem 0.72rem;
-    font-size: 0.82rem;
-    border-radius: var(--radius-full);
-    background: #F0FDF4;
-    border: 1px solid #A7F3D0;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0.78rem 1.05rem;
+    font-size: 0.98rem;
+    border-radius: var(--radius-md);
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
   }
 
   .nav-links .nav-highlight {
     background: #E0F2FE;
-    border: 1.5px solid #7DD3FC;
+    border-color: #7DD3FC;
   }
 
   .nav-links .nav-orgullo {
     background: #FDF2F8;
-    border: 1.5px solid #F472B6;
+    border-color: #F472B6;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 78, 59, 0.35);
+    backdrop-filter: blur(2px);
+    z-index: 90;
   }
 
   .inicio-mega-title {
-    font-size: 3.5rem;
+    font-size: 3.1rem;
   }
 
   .video-cuento-container {
@@ -4089,30 +4313,265 @@
 
 @media (max-width: 768px) {
   .navbar-inner {
-    padding: 0.65rem 1rem;
-    gap: 0.65rem;
+    padding: 0.55rem 0.9rem;
+    gap: 0.55rem;
   }
 
   .brand-title {
-    font-size: 1.2rem;
+    font-size: 1.18rem;
   }
 
   .brand-tagline {
-    font-size: 0.66rem;
-    letter-spacing: 0.45px;
+    font-size: 0.64rem;
+    letter-spacing: 0.4px;
+  }
+
+  .section-container,
+  .inicio-section {
+    margin: 0.85rem 0.55rem;
+    width: auto;
+    padding: 1.45rem 0.9rem;
+    border-radius: var(--radius-md);
+  }
+
+  .section-header {
+    margin-bottom: 1.35rem;
+    gap: 0.45rem;
+  }
+
+  .badge-tag,
+  .tag-recetas-badge,
+  .tag-delicia,
+  .tag-danzas-badge {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.9rem;
   }
 
   .inicio-mega-title {
-    font-size: 2.8rem;
+    font-size: 2.25rem;
+    letter-spacing: -0.5px;
+    line-height: 1.12;
+  }
+
+  .inicio-lema {
+    font-size: 1rem;
+    padding: 0.45rem 1rem;
+  }
+
+  .section-title,
+  .cuentos-main-title,
+  .recetas-main-title,
+  .platos-main-title,
+  .centros-title,
+  .danzas-section-title,
+  .muro-danzas-title,
+  .iniciativa-title {
+    font-size: 1.62rem;
+    line-height: 1.22;
+  }
+
+  .section-desc,
+  .cuentos-lead-desc,
+  .recetas-desc,
+  .platos-main-desc,
+  .centros-desc,
+  .danzas-section-desc,
+  .muro-danzas-sub,
+  .iniciativa-obj {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .receta-title,
+  .cuento-titulo-main,
+  .danza-titulo-monumental {
+    font-size: 1.48rem;
+    line-height: 1.2;
   }
 
   .inicio-manifiesto-box {
     flex-direction: column;
     text-align: center;
+    padding: 1.15rem 1rem;
+    gap: 0.75rem;
   }
 
+  .manifiesto-text h3 {
+    font-size: 1.12rem;
+  }
+
+  .manifiesto-text p {
+    font-size: 0.92rem;
+  }
+
+  .inicio-actions {
+    gap: 0.65rem;
+  }
+
+  .btn-jugar-inicio,
+  .btn-explorar-inicio {
+    width: 100%;
+    padding: 0.78rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .foto-card-main {
+    height: 235px;
+    padding: 1.25rem;
+  }
+
+  .foto-overlay h3 {
+    font-size: 1.32rem;
+  }
+
+  .foto-overlay p {
+    font-size: 0.88rem;
+  }
+
+  .float-delfin,
+  .float-guacamayo {
+    transform: scale(0.62);
+    opacity: 0.85;
+  }
+
+  .float-delfin {
+    right: -10px;
+    bottom: -10px;
+  }
+
+  .float-guacamayo {
+    right: 65px;
+    top: -12px;
+  }
+
+  /* Indicador de carrusel móvil */
+  .mobile-carousel-hint {
+    display: block;
+    width: fit-content;
+    margin: 0.35rem auto 0.65rem;
+    padding: 0.28rem 0.85rem;
+    background: #F0F9FF;
+    border: 1.5px dashed #7DD3FC;
+    border-radius: var(--radius-full);
+    color: #0284C7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* Carruseles horizontales para todo contenido repetitivo en celular */
+  .platos-principales-grid,
+  .centros-grid,
+  .cuentos-carrusel-grid,
+  .danzas-selector-grid,
+  .muro-publicaciones-grid,
+  .iniciativas-grid,
   .contadores-identidad {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.9rem;
+    padding: 0.35rem 0.2rem 1rem;
+    width: 100%;
+  }
+
+  .platos-principales-grid::-webkit-scrollbar,
+  .centros-grid::-webkit-scrollbar,
+  .cuentos-carrusel-grid::-webkit-scrollbar,
+  .danzas-selector-grid::-webkit-scrollbar,
+  .muro-publicaciones-grid::-webkit-scrollbar,
+  .iniciativas-grid::-webkit-scrollbar,
+  .contadores-identidad::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platos-principales-grid > *,
+  .muro-publicaciones-grid > * {
+    flex: 0 0 85%;
+    max-width: 320px;
+    scroll-snap-align: center;
+  }
+
+  .centros-grid > * {
+    flex: 0 0 82%;
+    max-width: 305px;
+    scroll-snap-align: center;
+  }
+
+  .cuentos-carrusel-grid > *,
+  .danzas-selector-grid > * {
+    flex: 0 0 78%;
+    max-width: 275px;
+    scroll-snap-align: center;
+  }
+
+  .iniciativas-grid > * {
+    flex: 0 0 88%;
+    max-width: 340px;
+    scroll-snap-align: center;
+  }
+
+  .contadores-identidad > * {
+    flex: 0 0 64%;
+    max-width: 205px;
+    scroll-snap-align: center;
+    padding: 0.95rem 0.75rem;
+  }
+
+  .num-contador {
+    font-size: 1.7rem;
+  }
+
+  .plato-img-showcase-box {
+    height: 185px;
+  }
+
+  .recetas-nav-pills {
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn-receta-pill {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.92rem;
+  }
+
+  .receta-card-interactive,
+  .paso-actual-card,
+  .juego-board-container {
+    padding: 1.2rem 0.95rem;
+    gap: 1.15rem;
+  }
+
+  .receta-hero-photo-wrap {
+    width: 100%;
+    max-width: 250px;
+    height: 170px;
+  }
+
+  .paso-tip-box {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .tip-abuelita-img-wrap {
+    width: 62px;
+    height: 62px;
+  }
+
+  .paso-navegacion-actions {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .btn-paso-nav {
+    width: 100%;
   }
 
   .pasos-stepper-header {
@@ -4120,23 +4579,94 @@
     align-items: flex-start;
   }
 
-  .juego-board-container {
-    padding: 1.5rem;
+  .btn-subir-danza-cta {
+    width: 100%;
+    font-size: 0.92rem;
+    padding: 0.75rem 1rem;
   }
 
-  .muro-publicaciones-grid {
+  /* Modales flotantes cómodos en celular */
+  .modal-backdrop {
+    padding: 0.55rem;
+  }
+
+  .modal-content {
+    max-height: 94vh;
+    padding: 1rem 0.85rem;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-cuento-flotante,
+  .modal-danza-flotante,
+  .modal-centro-detalle {
+    padding: 0;
+  }
+
+  .modal-floating-topbar {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .modal-topbar-title {
+    font-size: 1.02rem;
+  }
+
+  .modal-close-pill {
+    padding: 0.36rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .video-screen {
+    min-height: 295px;
+  }
+
+  .video-ambient-bg {
+    padding: 1.25rem;
+  }
+
+  .avatar-face-img {
+    width: 104px;
+    height: 104px;
+  }
+
+  .video-controls-bar {
+    padding: 0.7rem 0.85rem;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .cuento-texto-box {
+    max-height: none;
+    padding: 1.15rem 0.9rem;
+    border-left: none;
+    border-top: 2px solid #F3EDE0;
+    gap: 0.9rem;
+  }
+
+  .frase-abuelito-texto {
+    font-size: 1.12rem;
+  }
+
+  .danza-image-container {
+    height: 210px;
+  }
+
+  .danza-detalles-grid {
     grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    padding: 2.5rem 1rem 1.5rem;
+    gap: 1.5rem;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 480px) {
   .navbar-inner {
-    padding: 0.5rem 0.65rem;
-    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
   }
 
   .logo-icon-wrap {
-    padding: 0.25rem 0.4rem;
+    padding: 0.22rem 0.4rem;
   }
 
   .logo-icon-wrap svg {
@@ -4145,42 +4675,62 @@
   }
 
   .brand-logo {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .brand-title {
-    font-size: 1.08rem;
+    font-size: 1.05rem;
   }
 
   .brand-tagline {
-    font-size: 0.62rem;
-    letter-spacing: 0.3px;
+    font-size: 0.58rem;
+    letter-spacing: 0.25px;
   }
 
-  .navbar-actions {
-    gap: 0.4rem;
+  .mobile-toggle {
+    padding: 0.38rem 0.78rem;
+    font-size: 0.84rem;
   }
 
-  .sound-btn {
-    padding: 0.32rem 0.58rem;
-    font-size: 0.68rem;
-    white-space: nowrap;
+  .inicio-mega-title {
+    font-size: 1.9rem;
   }
 
-  .nav-links {
-    justify-content: flex-start;
-    gap: 0.32rem;
-    padding: 0.4rem 0.1rem 0.05rem;
+  .section-title,
+  .cuentos-main-title,
+  .recetas-main-title,
+  .platos-main-title,
+  .centros-title,
+  .danzas-section-title,
+  .muro-danzas-title,
+  .iniciativa-title {
+    font-size: 1.4rem;
   }
 
-  .nav-links .nav-item {
-    padding: 0.34rem 0.62rem;
-    font-size: 0.75rem;
-    gap: 0.28rem;
+  .section-desc,
+  .cuentos-lead-desc,
+  .recetas-desc,
+  .platos-main-desc,
+  .centros-desc,
+  .danzas-section-desc,
+  .muro-danzas-sub,
+  .iniciativa-obj {
+    font-size: 0.88rem;
   }
 
-  .nav-abuelita-icon {
-    width: 16px;
-    height: 16px;
+  .receta-title,
+  .cuento-titulo-main,
+  .danza-titulo-monumental {
+    font-size: 1.32rem;
+  }
+
+  .receta-card-interactive,
+  .paso-actual-card,
+  .juego-board-container {
+    padding: 1rem 0.75rem;
+  }
+
+  .juego-pregunta-texto {
+    font-size: 1.15rem;
   }
 }

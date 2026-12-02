@@ -94,6 +94,8 @@ export function Inicio({ onExplorar, onJugar }) {
             </p>
           </div>
 
+          <p className="mobile-carousel-hint">👈 Desliza para ver Juane, Tacacho y Patarashca 👉</p>
+
           <div className="platos-principales-grid">
             {RECETAS_PASO_PASO.map((plato) => (
               <div key={plato.id} className={`plato-hero-card border-card-${plato.color}`}>
@@ -165,6 +167,8 @@ export function Inicio({ onExplorar, onJugar }) {
               ))}
             </div>
           </div>
+
+          <p className="mobile-carousel-hint">👈 Desliza para ver los Centros Turísticos 👉</p>
 
           {/* Grid de los 8 Centros Turísticos */}
           <div className="centros-grid">

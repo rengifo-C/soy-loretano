@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { DelfinRosado, KeneDivider } from './components/AmazonDrawings';
-import { SoundAmbiance } from './components/SoundAmbiance';
 import { Inicio } from './components/Inicio';
 import { CuentosSelva } from './components/CuentosSelva';
 import { RecetasLoretanas } from './components/RecetasLoretanas';
@@ -10,7 +9,10 @@ import { FeriaYReto } from './components/FeriaYReto';
 import './App.css';
 
 export function App() {
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
   const scrollTo = (id) => {
+    setMenuAbierto(false);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -33,7 +35,11 @@ export function App() {
           </div>
 
           {/* Menú con las Secciones Principales */}
-          <nav className="nav-links" aria-label="Menú principal">
+          <nav className={`nav-links ${menuAbierto ? 'open' : ''}`} aria-label="Menú principal">
+            <div className="mobile-menu-header">
+              <span>🌿 Menú Principal</span>
+              <small>Elige una sección</small>
+            </div>
             <button onClick={() => scrollTo('inicio')} className="nav-item">
               🏠 Inicio
             </button>
@@ -54,11 +60,26 @@ export function App() {
             </button>
           </nav>
 
-          <div className="navbar-actions">
-            <SoundAmbiance />
-          </div>
+          <button
+            type="button"
+            className={`mobile-toggle ${menuAbierto ? 'is-open' : ''}`}
+            onClick={() => setMenuAbierto(!menuAbierto)}
+            aria-label="Alternar menú"
+            aria-expanded={menuAbierto}
+          >
+            <span className="toggle-icon">{menuAbierto ? '✕' : '☰'}</span>
+            <span className="toggle-label">{menuAbierto ? 'Cerrar' : 'Menú'}</span>
+          </button>
         </div>
       </header>
+
+      {menuAbierto && (
+        <div
+          className="mobile-menu-backdrop"
+          onClick={() => setMenuAbierto(false)}
+          aria-hidden="true"
+        />
+      )}
 
       {/* 1. SECCIÓN INICIO: Bienvenida grande con foto y lema */}
       <Inicio

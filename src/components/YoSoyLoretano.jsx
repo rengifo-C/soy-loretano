@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PUBLICACIONES_INICIALES, DANZAS_TRADICIONALES_LORETO } from '../data/loretanoData';
 
 export function YoSoyLoretano() {
-  const [danzaActivaId, setDanzaActivaId] = useState('pandilla');
+  const [danzaActivaId, setDanzaActivaId] = useState(null);
   const [reproduciendoRitmo, setReproduciendoRitmo] = useState(false);
 
   const [publicaciones, setPublicaciones] = useState(() => {
@@ -23,7 +23,18 @@ export function YoSoyLoretano() {
   const [fotoPreview, setFotoPreview] = useState(null);
   const [likesDados, setLikesDados] = useState({});
 
-  const danza = DANZAS_TRADICIONALES_LORETO.find(d => d.id === danzaActivaId) || DANZAS_TRADICIONALES_LORETO[0];
+  const danza = DANZAS_TRADICIONALES_LORETO.find(d => d.id === danzaActivaId) || null;
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (danzaActivaId) setDanzaActivaId(null);
+        if (mostrarModal) setMostrarModal(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [danzaActivaId, mostrarModal]);
 
   // Guardar en localStorage cuando haya cambios
   useEffect(() => {
@@ -104,7 +115,7 @@ export function YoSoyLoretano() {
       foto: fotoPreview,
       likes: 1,
       tipo: 'baile',
-      avatarColor: danza.color || 'verde'
+      avatarColor: danza?.color || 'verde'
     };
 
     setPublicaciones([nuevaPublicacion, ...publicaciones]);
@@ -139,6 +150,8 @@ export function YoSoyLoretano() {
         </p>
       </div>
 
+      <p className="mobile-carousel-hint">👈 Desliza las danzas y toca una para ver su historia y ritmo 👉</p>
+
       {/* Selector de las 4 Danzas Tradicionales */}
       <div className="danzas-selector-grid">
         {DANZAS_TRADICIONALES_LORETO.map(d => (
@@ -161,8 +174,29 @@ export function YoSoyLoretano() {
         ))}
       </div>
 
-      {/* Vitrina Interactiva de la Danza Seleccionada */}
-      <div className={`danza-showcase-card border-danza-${danza.color}`}>
+      <div className="danzas-subir-directo-row">
+        <button onClick={() => setMostrarModal(true)} className="btn-subir-danza-cta">
+          📸 ¡Subir mi foto bailando o con mi traje típico!
+        </button>
+      </div>
+
+      {/* Modal Flotante de la Danza Seleccionada */}
+      {danza && (
+        <div className="modal-backdrop" onClick={() => setDanzaActivaId(null)}>
+          <div className="modal-content modal-danza-flotante" onClick={e => e.stopPropagation()}>
+            <div className="modal-floating-topbar">
+              <span className="modal-topbar-title">{danza.icono} {danza.nombre}</span>
+              <button
+                type="button"
+                className="modal-close-pill"
+                onClick={() => setDanzaActivaId(null)}
+                aria-label="Cerrar danza"
+              >
+                ✕ Cerrar
+              </button>
+            </div>
+
+            <div className={`danza-showcase-card border-danza-${danza.color}`}>
         <div className="danza-showcase-header">
           {/* Fotografía Tradicional de la Danza */}
           <div className="danza-hero-image-box">
@@ -258,11 +292,20 @@ export function YoSoyLoretano() {
             <em>"{danza.gritoLema}"</em>
           </div>
 
-          <button onClick={() => setMostrarModal(true)} className="btn-subir-danza-cta">
+          <button
+            onClick={() => {
+              setDanzaActivaId(null);
+              setMostrarModal(true);
+            }}
+            className="btn-subir-danza-cta"
+          >
             📸 ¡Subir mi foto bailando o con mi traje típico!
           </button>
         </div>
       </div>
+          </div>
+        </div>
+      )}
 
       {/* Muro Comunitario de Danzas y Orgullo */}
       <div className="muro-danzas-wrapper">
@@ -272,6 +315,8 @@ export function YoSoyLoretano() {
             Estudiantes y jóvenes de los barrios de Iquitos comparten su alegría vistiendo trajes y zapateando nuestras danzas.
           </p>
         </div>
+
+        <p className="mobile-carousel-hint">👈 Desliza para ver las publicaciones 👉</p>
 
         <div className="muro-publicaciones-grid">
           {publicaciones.map(pub => (

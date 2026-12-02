@@ -3,7 +3,7 @@ import { CUENTOS_ABUELITOS } from '../data/loretanoData';
 import { DelfinRosado } from './AmazonDrawings';
 
 export function CuentosSelva() {
-  const [cuentoActivoId, setCuentoActivoId] = useState('chullachaqui');
+  const [cuentoActivoId, setCuentoActivoId] = useState(null);
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todos');
   const [reproduciendo, setReproduciendo] = useState(false);
   const [segundoActual, setSegundoActual] = useState(0);
@@ -22,7 +22,34 @@ export function CuentosSelva() {
     return c.categoria === categoriaSeleccionada;
   });
 
-  const cuento = CUENTOS_ABUELITOS.find(c => c.id === cuentoActivoId) || CUENTOS_ABUELITOS[0];
+  const cuento = CUENTOS_ABUELITOS.find(c => c.id === cuentoActivoId) || null;
+
+  // Cerrar cuento flotante y detener reproducción
+  const cerrarCuento = () => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setNarrandoVoz(false);
+    setReproduciendo(false);
+    setSegundoActual(0);
+    setCuentoActivoId(null);
+  };
+
+  // Soporte de tecla Escape y limpieza al desmontar
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && cuentoActivoId) {
+        cerrarCuento();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [cuentoActivoId]);
 
   // Simulación de reproducción de video del abuelito
   useEffect(() => {
@@ -43,7 +70,7 @@ export function CuentosSelva() {
     return () => clearInterval(intervalo);
   }, [reproduciendo]);
 
-  // Cambiar cuento y reiniciar reproductor
+  // Abrir cuento flotante y reiniciar reproductor
   const cambiarCuento = (id) => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -56,6 +83,7 @@ export function CuentosSelva() {
 
   // Narración en voz alta con Web Speech API
   const toggleLecturaVoz = () => {
+    if (!cuento) return;
     if (!('speechSynthesis' in window)) {
       alert("Tu navegador no soporta síntesis de voz, pero puedes leer el cuento completo abajo.");
       return;
@@ -84,7 +112,7 @@ export function CuentosSelva() {
     }
   };
 
-  const esAbuelita = cuento.narrador.toLowerCase().includes('abuelita');
+  const esAbuelita = cuento ? cuento.narrador.toLowerCase().includes('abuelita') : false;
 
   return (
     <section id="cuentos" className="section-container bg-warm-forest cuentos-section-enhanced">
@@ -112,6 +140,8 @@ export function CuentosSelva() {
         </div>
       </div>
 
+      <p className="mobile-carousel-hint">👈 Desliza para explorar los cuentos y toca uno para abrirlo 👉</p>
+
       {/* Selector de los 9 Cuentos Amazónicos con imágenes auténticas y tipografía llamativa */}
       <div className="cuentos-carrusel-grid">
         {cuentosFiltrados.map(c => (
@@ -132,13 +162,29 @@ export function CuentosSelva() {
               <strong className="cuento-card-title">{c.titulo}</strong>
               <small className="cuento-card-narrador">🗣️ {c.narrador.split('(')[0]}</small>
             </div>
-            <span className="cuento-card-time">⏱️ {c.duracion}</span>
+            <span className="cuento-card-time">⏱️ {c.duracion} • Ver</span>
           </button>
         ))}
       </div>
 
-      {/* Pantalla y Reproductor de Video del Abuelito */}
-      <div className={`video-cuento-container border-glow-${cuento.color}`}>
+      {/* Modal Flotante del Cuento Seleccionado */}
+      {cuento && (
+        <div className="modal-backdrop" onClick={cerrarCuento}>
+          <div className="modal-content modal-cuento-flotante" onClick={e => e.stopPropagation()}>
+            <div className="modal-floating-topbar">
+              <span className="modal-topbar-title">📖 {cuento.titulo}</span>
+              <button
+                type="button"
+                className="modal-close-pill"
+                onClick={cerrarCuento}
+                aria-label="Cerrar cuento"
+              >
+                ✕ Cerrar
+              </button>
+            </div>
+
+            {/* Pantalla y Reproductor de Video del Abuelito */}
+            <div className={`video-cuento-container border-glow-${cuento.color}`}>
         <div className="video-screen">
           <div className="video-ambient-bg">
             {/* Animación del abuelito en la choza amazónica */}
@@ -313,6 +359,9 @@ export function CuentosSelva() {
           </div>
         </div>
       </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
